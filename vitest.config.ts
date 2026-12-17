@@ -1,7 +1,7 @@
 import { defineConfig } from "vitest/config"
 
-// Keep unit tests on Node and out of the GUI bundle config, which externalizes
-// `@opencode/*` for the desktop app and pulls in the Solid jsdom environment.
+// Unit tests run on Node and cover the server modules plus the pure logic in
+// the CommonJS GUI modules under `gui/`.
 export default defineConfig({
   test: {
     environment: "node",

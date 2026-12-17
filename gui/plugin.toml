@@ -1,0 +1,7 @@
+id = "autocompact"
+name = "Autocompact"
+version = "0.1.0"
+contract = "1.15"
+description = "Composer pill and settings for automatic context compaction at an absolute token threshold"
+entry = "init.js"
+capabilities = ["server-write"]

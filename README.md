@@ -85,11 +85,12 @@ The shorthand uses the defaults:
 ```
 
 OpenCode installs the package and its dependencies on reload. The server entry
-is TypeScript; the desktop GUI entry is the committed
-`dist/gui-experimental.cjs`, so there is no build step for normal use.
+is TypeScript. The desktop GUI is a Psychoscript plugin folder at `gui/`
+(`gui/plugin.toml` with `contract = "1.15"` and CommonJS `.js` modules),
+exported as `./gui-experimental`, so there is no build step for normal use.
 
-Requires OpenCode Desktop 2.3.2 or a compatible newer version; the GUI plugin
-API is experimental.
+Requires OpenCode Desktop 2.6.0 or a newer 2.x version with the Psychoscript
+plugin host.
 
 ### Local development
 
@@ -100,8 +101,7 @@ npm install
 npm run check
 ```
 
-Then point `package` at the checkout's absolute path while developing. Run
-`npm run build:gui` after changing the GUI source.
+Then point `package` at the checkout's absolute path while developing.
 
 Leave `compaction.buffer` at its default positive reserve. Setting it to `0`
 makes the compaction request measure its input at the whole window, which
@@ -262,9 +262,16 @@ npm install
 npm run check
 ```
 
-`npm run check` runs the typecheck, the unit tests, and the GUI build. Commit
-`dist/gui-experimental.cjs`; the desktop app loads that file directly.
+`npm run check` runs `npm run typecheck` for the server TypeScript,
+`npm run typecheck:gui` (type-checks the CommonJS modules in `gui/` with
+`checkJs` against the `@opencode/plugin` GUI declarations), and `npm test`.
+The desktop app loads `gui/plugin.toml` and `gui/init.js` directly from the
+package; there is no committed `.cjs` bundle or Vite/Solid build. The GUI
+modules are split into `gui/init.js` (window setup, composer pill, settings
+page registration), `gui/pill.js` (pure pill view), `gui/state.js` (settings
+cache and RPC wrappers), `gui/settings-page.js`, and `gui/tokens.js` (pure
+parsing/formatting helpers).
 
-`opencode reload` picks up changes to `src/index.ts`. Changes to modules it
-imports, such as `src/engine.ts`, need `opencode service restart` because the
-server keeps the loaded module.
+`opencode reload` picks up changes to `src/index.ts` and the GUI plugin.
+Changes to modules the server imports, such as `src/engine.ts`, need
+`opencode service restart` because the server keeps the loaded module.

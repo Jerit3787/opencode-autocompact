@@ -15,7 +15,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./rpc": "./src/rpc.ts",
-    "./gui-experimental": "./dist/gui-experimental.cjs"
+    "./gui-experimental": "./gui/plugin.toml"
   },
   "files": [
     "src/index.ts",
@@ -24,29 +24,22 @@
     "src/store.ts",
     "src/status.ts",
     "src/rpc.ts",
-    "src/gui.tsx",
-    "src/gui/state.ts",
-    "src/gui/settings-page.tsx",
-    "src/gui/pill.tsx",
-    "dist",
+    "gui",
     "README.md"
   ],
   "scripts": {
     "typecheck": "tsc --noEmit",
+    "typecheck:gui": "tsc --noEmit -p gui/tsconfig.json",
     "test": "vitest run",
-    "build:gui": "vite build",
-    "check": "npm run typecheck && npm test && npm run build:gui",
+    "check": "npm run typecheck && npm run typecheck:gui && npm test",
     "prepublishOnly": "npm run check"
   },
   "dependencies": {
-    "@opencode/plugin": "2.3.2"
+    "@opencode/plugin": "2.6.0"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
-    "solid-js": "^1.9.20",
     "typescript": "^5.7.0",
-    "vite": "^8.3.8",
-    "vite-plugin-solid": "^2.11.17",
     "vitest": "^5.0.5"
   },
   "repository": {
