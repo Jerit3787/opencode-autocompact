@@ -86,10 +86,10 @@ The shorthand uses the defaults:
 
 OpenCode installs the package and its dependencies on reload. The server entry
 is TypeScript. The desktop GUI is a Psychoscript plugin folder at `gui/`
-(`gui/plugin.toml` with `contract = "1.15"` and CommonJS `.js` modules),
+(`gui/plugin.toml` with `contract = "1.22"` and CommonJS `.js` modules),
 exported as `./gui-experimental`, so there is no build step for normal use.
 
-Requires OpenCode Desktop 2.6.0 or a newer 2.x version with the Psychoscript
+Requires OpenCode Desktop 2.6.4 or a newer 2.x version with the Psychoscript
 plugin host.
 
 ### Local development

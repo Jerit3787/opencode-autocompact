@@ -1,6 +1,6 @@
 {
   "name": "opencode-autocompact",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "description": "Automatic context compaction for OpenCode at an absolute token threshold.",
   "author": "Danish Hakim",
@@ -35,7 +35,7 @@
     "prepublishOnly": "npm run check"
   },
   "dependencies": {
-    "@opencode/plugin": "2.6.0"
+    "@opencode/plugin": "2.6.4"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

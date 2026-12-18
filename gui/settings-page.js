@@ -281,17 +281,31 @@ function create(ctx, options) {
       const path = current && current.settingsPath ? String(current.settingsPath) : "";
       const backup = current && current.backupPath ? `; a backup is at ${current.backupPath}` : "";
       children.push(
-        ui.text(
-          `The settings file could not be read, so saves are disabled. Fix or remove ${path}${backup}.`,
-          {
-            key: "autocompact-degraded",
-            size: 12,
-            weight: "regular",
-            lineHeight: 16,
-            color: "status-warning",
-            role: "alert",
-            wrap: true,
-          }
+        ui.row(
+          { key: "autocompact-degraded-row", w: "full", gap: 8, align: "start", wrap: true },
+          [
+            ui.badge({
+              key: "autocompact-degraded-badge",
+              text: "Read-only",
+              variant: "warning",
+              icon: "circle-exclamation",
+              shrink: false,
+            }),
+            ui.text(
+              `The settings file could not be read, so saves are disabled. Fix or remove ${path}${backup}.`,
+              {
+                key: "autocompact-degraded",
+                size: 12,
+                weight: "regular",
+                lineHeight: 16,
+                color: "status-warning",
+                role: "alert",
+                wrap: true,
+                grow: 1,
+                minW: 0,
+              }
+            ),
+          ]
         )
       );
     }
