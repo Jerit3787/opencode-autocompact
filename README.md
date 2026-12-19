@@ -33,6 +33,16 @@ when that size crosses a fixed line.
 
 Subagent sessions are handled the same way as top-level sessions.
 
+## Install from OpenPlugins
+
+Install the OpenPlugins Marketplace plugin in OpenCode Desktop:
+
+```sh
+opencode plugin add github:openplugins-io/opencode-marketplace
+```
+
+Then open **Settings → Marketplace** and install **Autocompact** from the seeded `openplugins-io/marketplace` source. You can also install directly with the steps below.
+
 ## Install
 
 One command installs the plugin and adds it to the global config:
