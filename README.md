@@ -38,7 +38,7 @@ Subagent sessions are handled the same way as top-level sessions.
 One command installs the plugin and adds it to the global config:
 
 ```sh
-opencode plugin add github:Jerit3787/opencode-autocompact
+opencode plugin add github:openplugins-io/opencode-autocompact
 ```
 
 That uses OpenCode's plugin installer, so there is no clone and no absolute
@@ -67,7 +67,7 @@ lets you set a different fallback:
   },
   "plugins": [
     {
-      "package": "github:Jerit3787/opencode-autocompact",
+      "package": "github:openplugins-io/opencode-autocompact",
       "options": {
         "threshold": 500000,
       },
@@ -80,7 +80,7 @@ The shorthand uses the defaults:
 
 ```jsonc
 {
-  "plugins": ["github:Jerit3787/opencode-autocompact"]
+  "plugins": ["github:openplugins-io/opencode-autocompact"]
 }
 ```
 
@@ -95,7 +95,7 @@ plugin host.
 ### Local development
 
 ```sh
-git clone https://github.com/Jerit3787/opencode-autocompact.git
+git clone https://github.com/openplugins-io/opencode-autocompact.git
 cd opencode-autocompact
 npm install
 npm run check

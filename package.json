@@ -44,11 +44,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Jerit3787/opencode-autocompact.git"
+    "url": "git+https://github.com/openplugins-io/opencode-autocompact.git"
   },
-  "homepage": "https://github.com/Jerit3787/opencode-autocompact#readme",
+  "homepage": "https://github.com/openplugins-io/opencode-autocompact#readme",
   "bugs": {
-    "url": "https://github.com/Jerit3787/opencode-autocompact/issues"
+    "url": "https://github.com/openplugins-io/opencode-autocompact/issues"
   },
   "publishConfig": {
     "access": "public"
