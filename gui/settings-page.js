@@ -33,9 +33,12 @@ function create(ctx, options) {
   let loadFailed = false;
   let started = false;
 
-  newProjectEditor.Changed.Connect(() => {
+  function onEditorChanged() {
     redraw();
-  });
+  }
+
+  globalEditor.Changed.Connect(onEditorChanged);
+  newProjectEditor.Changed.Connect(onEditorChanged);
 
   function currentPayload() {
     return state.settingsState[state.settingsKey(undefined, undefined)];
@@ -78,6 +81,7 @@ function create(ctx, options) {
       let editor = projectEditors.get(directory);
       if (!editor) {
         editor = ctx.CreateEditor(desired);
+        editor.Changed.Connect(onEditorChanged);
         projectEditors.set(directory, editor);
         syncedThresholds.set(directory, project.threshold);
         continue;
@@ -451,7 +455,11 @@ function create(ctx, options) {
   }
 
   function memoVersion() {
-    return `${version()}:${newProjectEditor.Version()}`;
+    const projects = Array.from(projectEditors.keys())
+      .sort()
+      .map((directory) => `${directory}=${projectEditors.get(directory).Version()}`)
+      .join("|");
+    return `${version()}:${globalEditor.Version()}:${newProjectEditor.Version()}:${projects}`;
   }
 
   function render(view) {
