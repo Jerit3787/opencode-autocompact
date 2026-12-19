@@ -1,7 +1,7 @@
 #:schema ../node_modules/@opencode/plugin/gui-experimental/plugin.schema.json
 id = "autocompact"
 name = "Autocompact"
-version = "0.2.1"
+version = "0.2.2"
 contract = "1.22"
 description = "Composer pill and settings for automatic context compaction at an absolute token threshold"
 entry = "init.js"

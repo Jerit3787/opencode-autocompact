@@ -104,6 +104,37 @@ export default Plugin.define({
         : defaultSettingsPath()
     const store = getSettingsStore({ path: settingsPath, configThreshold })
     const canonical = String(ctx.location.project.canonical)
+    const locationDirectory = path.resolve(String(ctx.location.directory))
+    const locationWorkspace =
+      ctx.location.workspaceID === undefined ? undefined : String(ctx.location.workspaceID)
+
+    /** Only the plugin instance for a session's location owns its events. */
+    const eventBelongsToLocation = async (event: {
+      location?: { directory?: string; workspaceID?: string }
+      data?: { sessionID?: string }
+    }): Promise<boolean> => {
+      const location = event.location
+      if (typeof location?.directory === "string" && location.directory.length > 0) {
+        if (path.resolve(location.directory) !== locationDirectory) return false
+        if (
+          typeof location.workspaceID === "string" &&
+          locationWorkspace !== undefined &&
+          location.workspaceID !== locationWorkspace
+        ) {
+          return false
+        }
+        return true
+      }
+      if (typeof event.data?.sessionID !== "string") return true
+      try {
+        const session = await ctx.session.get({ sessionID: event.data.sessionID })
+        const directory = session.location?.directory
+        if (typeof directory !== "string" || directory.length === 0) return true
+        return path.resolve(directory) === locationDirectory
+      } catch {
+        return false
+      }
+    }
 
     try {
       const state = await store.readState()
@@ -158,7 +189,11 @@ export default Plugin.define({
     const applySessionThreshold = async (sessionID: string, directory = canonical) => {
       const session = await ctx.session.get({ sessionID })
       const override = readSessionOverride(session.metadata)
-      const resolved = await store.resolve({ directory, session: override })
+      const sessionDirectory =
+        typeof session.location?.directory === "string" && session.location.directory.length > 0
+          ? ((await canonicalDirectory(session.location.directory)) ?? path.resolve(session.location.directory))
+          : directory
+      const resolved = await store.resolve({ directory: sessionDirectory, session: override })
       controller.setSessionThreshold(sessionID, resolved.threshold)
       return resolved
     }
@@ -345,6 +380,7 @@ export default Plugin.define({
             "session.deleted",
           ],
         })) {
+          if (!(await eventBelongsToLocation(event))) continue
           switch (event.type) {
             case "session.step.ended": {
               const sessionID = message(event)
